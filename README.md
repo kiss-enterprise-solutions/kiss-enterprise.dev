@@ -18,9 +18,20 @@ localized SEO metadata and reciprocal language links.
 ## Content
 
 - `app/data/site.ts` — Russian/English copy and verified external links.
+- `app/data/requisites.ts` — editable public business details (shared by both languages).
 - `app/components/SiteLanding.vue` — shared landing-page layout.
 - `app/assets/scss/main.scss` — Bootstrap customization and existing brand palette.
 - `public/logo.svg` — unchanged brand logo.
+
+## Business details
+
+Fill in the empty strings in `app/data/requisites.ts` with verified public
+registration details. The Russian and English pages at `/requisites/` and
+`/en/requisites/` share the same registration numbers; localized fields fall
+back to the other language when left blank. The footer displays the registered
+name, INN and OGRNIP only if provided. The link appears when at least one field
+is filled; the empty dedicated pages are marked noindex. No fabricated numbers,
+private addresses or bank details are displayed.
 
 ## Before publishing
 

@@ -2,7 +2,9 @@
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
-  nitro: { prerender: { routes: ["/", "/en/"] } },
+  nitro: {
+    prerender: { routes: ["/", "/en/", "/requisites/", "/en/requisites/"] },
+  },
   app: {
     head: {
       link: [

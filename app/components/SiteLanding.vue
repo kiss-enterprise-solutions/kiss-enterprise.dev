@@ -1,9 +1,20 @@
 <script setup lang="ts">
 import { copy, contactForm, github, type Locale } from "~/data/site";
+import {
+  getRequisiteRows,
+  requisitesCopy,
+  requisitesPath,
+} from "~/data/requisites";
 
 const props = defineProps<{ locale: Locale }>();
 const t = computed(() => copy[props.locale]);
 const menuOpen = ref(false);
+const businessRows = computed(() => getRequisiteRows(props.locale));
+const footerRequisites = computed(() =>
+  businessRows.value.filter((row) =>
+    ["legalName", "inn", "ogrnip"].includes(row.key),
+  ),
+);
 const anchors = ["services", "approach", "projects", "about"];
 const siteUrl = "https://kiss-enterprise.dev";
 const canonical = computed(() =>
@@ -368,6 +379,16 @@ useSeoMeta({
             >
           </div>
           <p class="mt-3 mb-0">{{ t.footer }}</p>
+          <dl v-if="footerRequisites.length" class="mt-3 mb-0 small">
+            <div
+              v-for="row in footerRequisites"
+              :key="row.key"
+              class="d-flex flex-wrap gap-1"
+            >
+              <dt>{{ row.label }}:</dt>
+              <dd class="mb-1 text-break">{{ row.value }}</dd>
+            </div>
+          </dl>
         </div>
         <div class="col-lg-7">
           <nav class="footer-links" :aria-label="t.footerNav">
@@ -378,6 +399,9 @@ useSeoMeta({
               >{{ label }}</a
             ><a href="#contact">{{ t.contact }}</a
             ><a :href="github">GitHub</a>
+            <NuxtLink v-if="businessRows.length" :to="requisitesPath(locale)">{{
+              requisitesCopy[locale].title
+            }}</NuxtLink>
           </nav>
         </div>
       </div>
