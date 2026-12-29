@@ -1,12 +1,433 @@
-// Define main color scheme from brandbook
-$primary: #896e5a;
+// Existing brand palette; use a deeper brown for accessible button contrast.
+$primary: #755442;
 $secondary: #5b5b5b;
 $light: #f7f7f6;
 $dark: #2b2a29;
-
-// Import Bootstrap
+$body-color: #2b2a29;
+$body-bg: #f7f7f6;
+$font-family-sans-serif:
+  system-ui,
+  -apple-system,
+  "Segoe UI",
+  sans-serif;
+$border-radius: 0.65rem;
+$btn-font-weight: 600;
 @import "bootstrap/scss/bootstrap";
-
-// Import Bootstrap Icons
 $bootstrap-icons-font-dir: "bootstrap-icons/font/fonts";
 @import "bootstrap-icons/font/bootstrap-icons";
+
+:root {
+  --ink: #2b2a29;
+  --paper: #f7f7f6;
+  --muted: #595653;
+  --line: #dedbd7;
+  --brown: #755442;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+body {
+  line-height: 1.6;
+}
+a {
+  text-underline-offset: 0.2em;
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #aa7852;
+  outline-offset: 4px;
+}
+.skip-link {
+  position: fixed;
+  z-index: 2000;
+  padding: 0.7rem 1rem;
+  background: white;
+  color: var(--ink);
+}
+.site-header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  line-height: 1.05;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand-lockup img {
+  object-fit: contain;
+}
+.brand-lockup strong {
+  display: block;
+  font-size: 1.45rem;
+  letter-spacing: 0.08em;
+}
+.brand-lockup small {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+.nav-link {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: #45413e;
+}
+.lang-link {
+  text-decoration: underline;
+}
+.hero-section {
+  background: #252422;
+  color: #fff;
+}
+.hero-row {
+  min-height: 440px;
+  padding-block: 2rem 3.5rem;
+}
+.eyebrow {
+  color: #e4c4a8;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.hero-title {
+  font-size: clamp(2.5rem, 5.4vw, 4.7rem);
+  font-weight: 740;
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+  max-width: 14ch;
+}
+.hero-lead {
+  max-width: 55ch;
+  color: #e4e0dc;
+  font-size: clamp(1.05rem, 2vw, 1.22rem);
+}
+.hero-section .btn-primary {
+  background: #e5c4a7;
+  color: #2b2a29;
+  border-color: #e5c4a7;
+}
+.hero-section .btn-primary:hover {
+  background: #f3dcc7;
+  border-color: #f3dcc7;
+}
+.btn-lg {
+  font-size: 1rem;
+  padding: 0.85rem 1.3rem;
+}
+.brand-panel {
+  display: grid;
+  place-items: center;
+  min-height: 350px;
+  padding: 2rem;
+  background: #e9dfd4;
+  border: 1px solid #f1e7de;
+  border-radius: 1rem;
+}
+.brand-panel-inner {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+}
+.brand-panel img {
+  width: clamp(125px, 18vw, 210px);
+  height: auto;
+}
+.brand-panel-wordmark {
+  color: #302b27;
+  font-size: 2.1rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-align: center;
+}
+.brand-panel-wordmark span {
+  display: block;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  font-weight: 650;
+  margin-top: 0.65rem;
+}
+.assurance-strip {
+  color: #e6dfd8;
+  border-top: 1px solid #55504a;
+  padding-top: 1.5rem;
+  font-size: 0.92rem;
+  font-weight: 550;
+}
+.assurance-strip i {
+  color: #deb79a;
+}
+.section-space {
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+}
+.section-intro {
+  max-width: 720px;
+  margin-bottom: 2rem;
+}
+.section-title,
+.section-intro h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 720;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+.section-intro p,
+.section-lead {
+  font-size: 1.12rem;
+  color: var(--muted);
+  margin-top: 1rem;
+}
+.service-card,
+.format-card,
+.project-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.service-card h3,
+.format-card h3,
+.value-item h3,
+.problem-row h3,
+.step-item h3,
+.about-card h3 {
+  font-size: 1.22rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.service-card p,
+.format-card p,
+.value-item p,
+.problem-row p,
+.step-item p,
+.project-card p,
+.about-card p {
+  color: var(--muted);
+  margin: 0;
+}
+.service-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.75rem;
+  background: #eee5dc;
+  color: var(--brown);
+  font-size: 1.5rem;
+  margin-bottom: 0.2rem;
+}
+.service-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: auto;
+  padding-top: 0.7rem;
+  color: var(--brown);
+  font-weight: 700;
+  font-size: 0.94rem;
+  text-decoration: none;
+}
+.service-link:hover {
+  text-decoration: underline;
+}
+.service-cta {
+  background: #755442;
+  color: #fff;
+  border-color: #755442;
+  justify-content: center;
+}
+.service-cta p {
+  color: #fff5ee;
+}
+.problem-section {
+  background: #eae5df;
+}
+.problem-row {
+  display: flex;
+  gap: 1rem;
+  padding: 1.3rem 0;
+  border-top: 1px solid #cfc6bc;
+}
+.problem-row:last-child {
+  border-bottom: 1px solid #cfc6bc;
+}
+.problem-row i {
+  color: var(--brown);
+  font-size: 1.2rem;
+}
+.value-item {
+  padding-top: 1rem;
+  border-top: 2px solid #bca892;
+}
+.section-divider {
+  border-color: #c5bdb5;
+  margin: clamp(2.5rem, 5vw, 4rem) 0;
+  opacity: 1;
+}
+.step-item {
+  display: flex;
+  gap: 1rem;
+}
+.step-number {
+  color: var(--brown);
+  font-size: 1.4rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.format-section,
+.about-section {
+  background: #efebe6;
+}
+.project-card h3 {
+  font-size: 1.6rem;
+  font-weight: 720;
+}
+.project-icon {
+  color: var(--brown);
+  font-size: 2.5rem;
+}
+.project-label {
+  font-weight: 650;
+  font-size: 0.83rem;
+}
+.project-open {
+  background: #e9dfd4;
+}
+.about-card {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  background: #fff;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.about-card img {
+  object-fit: contain;
+  flex: none;
+}
+.stack-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.stack-list li {
+  border: 1px solid #d2c8bc;
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: #fff;
+}
+.faq-item {
+  border-top: 1px solid var(--line);
+  padding: 1rem 0;
+}
+.faq-item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.faq-item summary {
+  font-weight: 650;
+  cursor: pointer;
+  padding: 0.2rem 0;
+}
+.faq-item p {
+  color: var(--muted);
+  margin: 0.7rem 0 0;
+}
+.contact-panel {
+  background: #252422;
+  color: #fff;
+  padding: clamp(1.75rem, 5vw, 3.8rem);
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.contact-panel h2 {
+  font-size: clamp(1.9rem, 4vw, 2.7rem);
+  font-weight: 730;
+  letter-spacing: -0.03em;
+}
+.contact-panel p {
+  color: #e5e0dc;
+  max-width: 57ch;
+  margin: 0;
+}
+.contact-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+.contact-action small {
+  color: #e5e0dc;
+  max-width: 32ch;
+}
+.site-footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.3rem;
+  justify-content: flex-end;
+}
+.footer-links a {
+  color: var(--ink);
+  font-size: 0.93rem;
+  font-weight: 600;
+}
+@media (max-width: 991.98px) {
+  .hero-row {
+    padding-block: 1rem 2rem;
+    min-height: 0;
+  }
+  .brand-panel {
+    min-height: 220px;
+  }
+  .brand-panel img {
+    width: 125px;
+  }
+  .navbar-collapse {
+    padding-top: 1rem;
+  }
+  .navbar-nav .btn {
+    margin-top: 0.5rem;
+  }
+}
+@media (max-width: 575.98px) {
+  .hero-title {
+    font-size: 2.6rem;
+  }
+  .brand-panel {
+    min-height: 190px;
+    padding: 1.25rem;
+  }
+  .brand-panel img {
+    width: 100px;
+  }
+  .footer-links {
+    justify-content: flex-start;
+  }
+  .contact-action .btn {
+    white-space: normal;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

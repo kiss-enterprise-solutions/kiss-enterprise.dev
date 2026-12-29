@@ -1,75 +1,36 @@
-# Nuxt Minimal Starter
+# KISS Enterprise Solutions
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Bilingual corporate website built with Nuxt 4, Vue 3 and Bootstrap 5.
 
-## Setup
+## Development
 
-Make sure to install dependencies:
-
-```bash
-# npm
-npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
+```sh
+npm ci
 npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
+npm run generate
 npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+The site is statically generated for GitHub Pages. Russian is the default route
+(`/`); English is at `/en/`. Both contain indexable, pre-rendered content,
+localized SEO metadata and reciprocal language links.
+
+## Content
+
+- `app/data/site.ts` — Russian/English copy and verified external links.
+- `app/components/SiteLanding.vue` — shared landing-page layout.
+- `app/assets/scss/main.scss` — Bootstrap customization and existing brand palette.
+- `public/logo.svg` — unchanged brand logo.
+
+## Before publishing
+
+- Confirm the offered services and founder information.
+- Add verified business contacts and registration details when available.
+- Review the existing Google Forms inquiry flow, including language, availability,
+  personal-data handling and consent; no new backend or unverified contact details
+  are introduced here.
+- Confirm the research-project description and whether additional public materials
+  can be shown.
+
+The existing production deployment workflow targets main; development branches
+should be reviewed before merging.
