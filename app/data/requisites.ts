@@ -7,11 +7,20 @@ import type { Locale } from "./site";
  * Do not put passport details, residential addresses or private bank data here.
  */
 export const requisites = {
-  legalName: { ru: "", en: "" }, // Full registered name of the entrepreneur
-  inn: "", // Taxpayer identification number (ИНН)
-  ogrnip: "", // State registration number (ОГРНИП)
-  registrationAuthority: { ru: "", en: "" }, // Registering authority
-  registrationDate: "", // Date as YYYY-MM-DD (optional)
+  legalName: { ru: "Морозюк Даниил Павлович", en: "Moroziuk Daniil" }, // Full registered name of the entrepreneur
+  inn: "612203412856", // Taxpayer identification number (ИНН)
+  ogrnip: "326619600291522", // State registration number (ОГРНИП)
+  registrationAuthority: {
+    ru:
+      "Межрайонная инспекция Федеральной\n" +
+      "налоговой службы № 12 по Ростовской\n" +
+      "области",
+    en:
+      "Interdistrict Inspectorate of the Federal\n" +
+      "Tax Service No. 12 for the Rostov\n" +
+      "Region",
+  }, // Registering authority
+  registrationDate: "2026-12-04", // Date as YYYY-MM-DD (optional)
   businessEmail: "", // Public business email (optional)
 };
 
