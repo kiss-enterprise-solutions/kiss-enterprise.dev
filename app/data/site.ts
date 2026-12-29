@@ -126,9 +126,10 @@ export const copy = {
     githubLink: "Открыть GitHub",
     aboutTitle: "Независимый IT-подрядчик",
     aboutDesc:
-      "KISS Enterprise Solutions помогает малому и среднему бизнесу решать технические задачи без ненужной сложности.",
-    aboutCardTitle: "Прямой диалог",
-    aboutCardText: "Обсудим вашу задачу и подберём подходящую реализацию.",
+      "KISS Enterprise Solutions — независимый IT-подрядчик, специализирующийся на разработке информационных систем, автоматизации бизнес-процессов и IT-инфраструктуре. Работаем в статусе индивидуального предпринимателя.",
+    aboutCardTitle: "Даниил Морозюк",
+    aboutCardText:
+      "Основатель KISS Enterprise Solutions, магистр прикладной информатики, разработчик и системный администратор.",
     stackTitle: "Технологии",
     stackDesc: "Стек подбирается под требования проекта.",
     faqTitle: "Частые вопросы",
@@ -288,10 +289,9 @@ export const copy = {
       "Explore the source code of public projects and this website in the KISS Enterprise Solutions repositories.",
     githubLink: "Explore GitHub",
     aboutTitle: "An independent IT contractor",
-    aboutDesc:
-      "KISS Enterprise Solutions helps small and medium-sized businesses solve technical challenges without unnecessary complexity.",
-    aboutCardTitle: "Direct communication",
-    aboutCardText: "Let’s discuss your challenge and find a suitable solution.",
+    aboutDesc: "KISS Enterprise Solutions is an independent IT contractor specializing in information systems development, business process automation and IT infrastructure. Operating as a sole proprietor.",
+    aboutCardTitle: "Daniil Morozyuk",
+    aboutCardText: "Founder of KISS Enterprise Solutions, Master's degree in Applied Informatics, software developer and system administrator.",
     stackTitle: "Technology",
     stackDesc: "The stack is selected to suit each project's requirements.",
     faqTitle: "Frequently asked questions",
